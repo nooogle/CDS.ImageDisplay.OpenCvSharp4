@@ -79,6 +79,4 @@ git push origin V1.2.0
 
 Pushing a `V*.*.*` tag triggers `.github/workflows/release.yml`, which builds, packs, creates a GitHub Release, and pushes to NuGet.org.
 
-Before the first release:
-1. Replace the `OWNER` placeholder in [Directory.Build.props](Directory.Build.props) with the actual GitHub username/org.
-2. Configure a Trusted Publisher on nuget.org for this repo/workflow (see walk-through in repository README or initial setup notes). No API key secret is needed.
+The package publishes through a nuget.org Trusted Publisher for this repo/workflow. No API key secret is needed.
