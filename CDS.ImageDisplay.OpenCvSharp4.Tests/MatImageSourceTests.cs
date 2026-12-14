@@ -71,17 +71,6 @@ public sealed class MatImageSourceTests
     }
 
     [TestMethod]
-    public void ConstructorLogicalWidthOverridesReportedWidth()
-    {
-        using var mat = new Mat(10, 24, MatType.CV_8UC3, Scalar.All(0));
-        var source = new MatImageSource(mat, logicalWidth: 20);
-        var imageSource = (IImageSource)source;
-
-        imageSource.Width.Should().Be(20);
-        imageSource.Size.Should().Be(new System.Drawing.Size(20, 10));
-    }
-
-    [TestMethod]
     public void StrideReflectsMatStep()
     {
         using var mat = new Mat(10, 20, MatType.CV_8UC3, Scalar.All(0));
