@@ -20,7 +20,7 @@ dotnet run --project CDS.ImageDisplay.OpenCvSharp4.Tests --no-build --configurat
 ```
 
 Unit tests (`CDS.ImageDisplay.OpenCvSharp4.Tests`, MSTest.Sdk/MTP) cover
-stride alignment, `MatImageSource`, and the histogram controls — wired into
+`SetImage` pixel read-back (unaligned strides, sub-Mat ROIs), `MatImageSource`, and the histogram controls — wired into
 `ci.yml` as of 2026-08-15. The Demo application still validates end-to-end
 behaviour the tests don't reach: all supported image types and
 stride-alignment edge cases visually.
@@ -41,10 +41,7 @@ Three projects:
 - `Mat.Show(title)` — opens a modal `ImageViewer` dialog
 - `BitmapDisplayPanel.SetImage(Mat)` — displays a Mat on an existing panel
 
-**Stride alignment** is the core complexity in `SetImage`. GDI requires 4-byte-aligned row strides. Three cases are handled:
-1. Already aligned → wrap directly (zero copy)
-2. Misaligned but contiguous → copy rows into a padded temp buffer
-3. Non-contiguous sub-mat (ROI) → `Mat.Clone()` first, then fall through to case 1 or 2
+**Strides** need no handling here. `SetImage` wraps the `Mat` in a `MatImageSource` reporting `Mat.Step()` as the stride; since `CDS.ImageDisplay.WinForms` 3.7.1, `BitmapDisplayPanel` copies row by row when that differs from its bitmap's, so unpadded strides and sub-Mat ROIs cost a single copy.
 
 **`ImageViewer`** is a thin modal `Form` containing a `BitmapDisplayPanel` that calls `SetImage` on load.
 
