@@ -41,6 +41,8 @@ Three projects:
 - `Mat.Show(title)` — opens a modal `ImageViewer` dialog
 - `BitmapDisplayPanel.SetImage(Mat)` — displays a Mat on an existing panel
 
+**`OverlayManagerExtensions`** and **`DrawingConversionExtensions`** (also in `OpenCvSharp`) are thin adapters: `OpenCvSharp`-typed overloads of the upstream `OverlayManager.Add*` methods (optional parameters mirror upstream's, by design), and `Rect`/`Point`/`Size` ↔ `System.Drawing` conversions. Panel/façade controls (ImagePanel and the like) deliberately live in CDS.OpenCvSharpPlayground, not here.
+
 **Strides** need no handling here. `SetImage` wraps the `Mat` in a `MatImageSource` reporting `Mat.Step()` as the stride; since `CDS.ImageDisplay.WinForms` 3.7.1, `BitmapDisplayPanel` copies row by row when that differs from its bitmap's, so unpadded strides and sub-Mat ROIs cost a single copy.
 
 **`ImageViewer`** is a thin modal `Form` containing a `BitmapDisplayPanel` that calls `SetImage` on load.
