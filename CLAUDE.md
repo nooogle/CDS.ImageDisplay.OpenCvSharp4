@@ -15,8 +15,8 @@ dotnet build CDS.ImageDisplay.OpenCvSharp4.slnx
 # Run the demo app
 dotnet run --project CDS.ImageDisplay.OpenCvSharp4.Demo
 
-# Run the tests (MSTest.Sdk / MTP — not `dotnet test`)
-dotnet run --project CDS.ImageDisplay.OpenCvSharp4.Tests --no-build --configuration Release -- --report-trx --results-directory TestResults
+# Run the tests (MTP runner, selected in global.json)
+dotnet test --configuration Release
 ```
 
 Unit tests (`CDS.ImageDisplay.OpenCvSharp4.Tests`, MSTest.Sdk/MTP) cover
@@ -56,14 +56,15 @@ Three projects:
 
 ## Key Dependencies
 
+Versions are set centrally in `Directory.Packages.props`; `PackageReference` items carry no `Version`. `nuget.config` restricts restore to nuget.org.
+
 | Package | Role |
 |---|---|
 | `CDS.ImageDisplay.WinForms` | Provides `BitmapDisplayPanel` and `IImageSource` |
 | `OpenCvSharp4` | OpenCV bindings |
-| `OpenCvSharp4.runtime.win` | Native runtime (x64 + ARM64) |
+| `OpenCvSharp4.runtime.win` / `.win-arm64` | Native runtimes (Demo and Tests) |
 | `CDS.WinFormsMenus` | Tree-menu UI in the demo launcher |
 | `MinVer` | Derives assembly/package version from git tags |
-| `Microsoft.SourceLink.GitHub` | Embeds source link info in the symbols package |
 
 ## Versioning & Releasing
 

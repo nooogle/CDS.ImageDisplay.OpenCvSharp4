@@ -34,7 +34,7 @@ jobs:
         run: dotnet build --no-restore --configuration Release
 
       - name: Test
-        run: dotnet run --project CDS.ImageDisplay.OpenCvSharp4.Tests/CDS.ImageDisplay.OpenCvSharp4.Tests.csproj --no-build --configuration Release -- --report-trx --results-directory TestResults
+        run: dotnet test --no-build --configuration Release --report-trx --results-directory TestResults
 
       - name: Upload test results
         if: always()
