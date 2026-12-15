@@ -46,6 +46,32 @@ bitmapDisplayPanel1.SetImage(processed);
 
 `SetImage` can be called repeatedly to update the display (e.g. in a processing loop).
 
+### Overlays from OpenCV results
+
+`OverlayManager` (from `CDS.ImageDisplay.WinForms`) draws shapes over a `BitmapDisplayPanel`. This package adds overloads of its `Add*` methods that take OpenCvSharp types — `Rect`, `Rect2f`, `Point`, `Point2f`, `RotatedRect` and point sequences — all in image coordinates:
+
+```csharp
+using CDS.ImageDisplay.WinForms.Overlays;
+using OpenCvSharp;
+
+// contour is a Point[] from Cv2.FindContours
+var overlays = new OverlayManager { BitmapDisplayPanel = bitmapDisplayPanel1 };
+
+using (overlays.BeginUpdate())
+{
+    overlays.Clear();
+    overlays.AddRectangle(Cv2.BoundingRect(contour), Color.Lime);
+    overlays.AddEllipse(Cv2.FitEllipse(contour), Color.Yellow);
+    overlays.AddPolygon(contour, Color.Cyan);
+}
+```
+
+`RotatedRect` follows the OpenCV convention: full width and height, angle in degrees clockwise.
+
+### Converting geometry
+
+`ToDrawingRectangle()`, `ToOpenCvRect()` and the matching point, `PointF`/`Point2f`, `RectangleF`/`Rect2f` and size methods convert between OpenCvSharp and `System.Drawing` types — for example to crop a `Mat` to a selection made on the panel.
+
 ## Requirements
 
 - .NET 10.0 Windows (Windows Forms)
