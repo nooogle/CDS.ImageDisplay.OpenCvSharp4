@@ -2,10 +2,13 @@
 
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- A transitive dependency listed here resolves to this version too, so a
+         vulnerable transitive package can be lifted in one place. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageVersion Include="CDS.ImageDisplay.WinForms" Version="3.7.1" />
+    <PackageVersion Include="CDS.ImageDisplay.WinForms" Version="3.9.1" />
     <PackageVersion Include="OpenCvSharp4" Version="4.14.0.20261127" />
     <PackageVersion Include="OpenCvSharp4.Extensions" Version="4.14.0.20261127" />
     <PackageVersion Include="OpenCvSharp4.runtime.win" Version="4.14.0.20261127" />

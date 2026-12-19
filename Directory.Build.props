@@ -9,8 +9,10 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- MinVer: git tags must use uppercase V prefix, e.g. V1.0.0 -->
-    <MinVerTagPrefix>V</MinVerTagPrefix>
+    <!-- MinVer: new tags use a lowercase v prefix, e.g. v1.2.1. Releases up to
+         V1.2.0 kept their uppercase tags: MinVer matches the prefix
+         case-insensitively, so they still count as earlier versions. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
 
     <!-- Shared package metadata -->
     <Authors>Carpe Diem Systems</Authors>
@@ -20,9 +22,14 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nooogle/CDS.ImageDisplay.OpenCvSharp4</PackageProjectUrl>
 
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+
     <!-- Reproducible builds -->
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
 
 	  <ApplicationVisualStyles>true</ApplicationVisualStyles>
 	  <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>

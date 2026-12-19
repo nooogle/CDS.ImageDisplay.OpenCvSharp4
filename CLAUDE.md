@@ -70,13 +70,13 @@ Versions are set centrally in `Directory.Packages.props`; `PackageReference` ite
 
 ## Versioning & Releasing
 
-Version is derived automatically by MinVer from git tags. Tags **must** use an uppercase `V` prefix:
+Version is derived automatically by MinVer from git tags. Tags **must** use a lowercase `v` prefix. Releases up to `V1.2.0` kept their uppercase tags, which MinVer still reads; don't rewrite them.
 
 ```powershell
-git tag V1.2.0
-git push origin V1.2.0
+git tag -a v1.2.1 -m "Release 1.2.1"
+git push origin v1.2.1
 ```
 
-Pushing a `V*.*.*` tag triggers `.github/workflows/release.yml`, which builds, packs, creates a GitHub Release, and pushes to NuGet.org.
+Pushing a `v*.*.*` tag triggers `.github/workflows/release.yml`, which builds, packs, creates a GitHub Release, and pushes to NuGet.org.
 
 The package publishes through a nuget.org Trusted Publisher for this repo/workflow. No API key secret is needed.
