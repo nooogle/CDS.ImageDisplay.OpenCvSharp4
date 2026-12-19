@@ -9,8 +9,10 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- MinVer: git tags must use uppercase V prefix, e.g. V1.0.0 -->
-    <MinVerTagPrefix>V</MinVerTagPrefix>
+    <!-- MinVer: new tags use a lowercase v prefix, e.g. v1.2.1. Releases up to
+         V1.2.0 kept their uppercase tags: MinVer matches the prefix
+         case-insensitively, so they still count as earlier versions. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
 
     <!-- Shared package metadata -->
     <Authors>Carpe Diem Systems</Authors>

@@ -43,7 +43,7 @@ dotnet run --project CDS.ImageDisplay.OpenCvSharp4.Demo
 
 ## Versioning
 
-Releases follow [Semantic Versioning](https://semver.org). Git tags use an uppercase `V` prefix (`V1.0.0`). Version numbers are derived automatically via [MinVer](https://github.com/adamralph/minver).
+Releases follow [Semantic Versioning](https://semver.org). Git tags use a lowercase `v` prefix (`v1.2.1`); releases up to `V1.2.0` were tagged with an uppercase `V`. Version numbers are derived automatically via [MinVer](https://github.com/adamralph/minver).
 
 ## License
 
